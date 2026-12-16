@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026 선린AI컨퍼런스</title>
+<meta name="description" content="12월 29일 화요일, 선린 체육관. 선린을 졸업한 다섯 명의 로봇, 음성 AI, LLM, 개발자 커리어, 양자통신 이야기.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2026 선린AI컨퍼런스">
+<meta property="og:description" content="12월 29일 화요일, 선린 체육관. 선린을 졸업한 다섯 명의 로봇, 음성 AI, LLM, 개발자 커리어, 양자통신 이야기.">
+<meta property="og:url" content="https://devsangho.github.io/sunrin-ai-conference/">
+<meta name="theme-color" content="#2a1bff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232a1bff'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='10' cy='16' r='5'/%3E%3Ccircle cx='22' cy='16' r='5' fill='%23ff8ad8'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbit&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* One swarm of points becomes every talk. Flat colour field per section; the swarm flips colour at each edge. */
+:root{color-scheme:light;--blue:#2a1bff;--night:#150a3d;--disp:"Orbit","Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--blue);color:#fff;font:500 17px/1.6 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+h1,h2,.mq,#list b,header a:first-child{-webkit-text-stroke:.022em currentColor;word-spacing:-.28em}
+h1,h2{font-family:var(--disp);font-weight:400;text-wrap:balance}
+a{color:inherit}
+#swarm{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+section{background:var(--bg);color:var(--ink)}
+.in{position:relative;z-index:2;max-width:1320px;margin:auto;padding:84px max(5vw,18px) 40px}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:4px}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none;transition:transform .25s cubic-bezier(.3,1.8,.5,1)}
+.btn.b{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn:hover{transform:scale(1.06) rotate(-1.5deg)}.btn:active{transform:scale(.96)}
+.ch{display:inline-block;will-change:transform}.wd{display:inline-block;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="swarm" aria-hidden="true"></canvas>
+
+<style>
+header{position:fixed;z-index:5;inset:0 0 auto;display:flex;align-items:center;gap:6px 22px;padding:10px max(5vw,18px);color:var(--nav,#fff);background:var(--navbg,#2a1bff)}
+header a{display:inline-flex;align-items:center;min-height:44px;font:inherit;font-size:16px;font-weight:600;color:inherit;background:none;border:0;padding:0;text-decoration:none;cursor:pointer;white-space:nowrap}
+header a:first-child{margin-right:auto;font-family:var(--disp);font-weight:400;font-size:20px}
+header a:not(:first-child):hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:3px}
+#bar{position:absolute;left:0;top:0;width:100%;height:5px;background:currentColor;transform:scaleX(0);transform-origin:0 0}
+</style>
+<header>
+  <a href="#top">선린AI</a>
+  <a href="#lineup">연사</a>
+  <a href="#come">일시와 장소</a>
+  <i id="bar"></i>
+</header>
+
+<main>
+<style>
+#top{--bg:#2a1bff;--ink:#fff;--acc:#ff8ad8}
+#top .in{min-height:100vh;min-height:100svh;display:grid;grid-template-rows:minmax(230px,1fr) auto;gap:20px}
+#top .fig{min-height:0}
+#top .row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 56px;align-items:end}
+h1{font-size:clamp(38px,6.1vw,84px);line-height:1.04}
+#top p{font-size:18px;max-width:34em}
+.when{display:flex;flex-wrap:wrap;gap:2px 22px;font-weight:600;font-size:clamp(19px,2vw,24px);line-height:1.4;margin-bottom:10px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+h1 .wd{animation:drop .9s cubic-bezier(.2,1.5,.4,1) backwards}h1 .wd:nth-of-type(2){animation-delay:.14s}
+@keyframes drop{from{transform:translateY(60%) rotate(7deg) scaleY(1.7)}}
+@media(max-width:820px){#top .row{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="top" data-k="top">
+  <div class="in">
+    <div class="fig"></div>
+    <div class="row">
+      <h1><span class="wd">2026</span> <span class="wd">선린AI컨퍼런스</span></h1>
+      <div>
+        <div class="when"><span>12월 29일 화요일</span><span>선린 체육관</span></div>
+        <p>선린을 졸업한 다섯 명이 로봇, 음성 AI, LLM, 개발자 커리어, 양자통신 이야기를 들고 학교로 돌아옵니다.</p>
+        <div class="acts"><a class="btn" href="#lineup">연사 보기</a><a class="btn b" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=2026%20%EC%84%A0%EB%A6%B0AI%EC%BB%A8%ED%8D%BC%EB%9F%B0%EC%8A%A4&amp;dates=20261229/20261230&amp;location=%EC%84%A0%EB%A6%B0%20%EC%B2%B4%EC%9C%A1%EA%B4%80" target="_blank" rel="noopener">구글 캘린더에 추가</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#lineup{--bg:#f5f2ff;--ink:#150a3d;--acc:#2a1bff;overflow-x:clip}
+#lineup .in{min-height:calc(100vh - 110px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px 48px;align-items:center}
+#lineup h2{font-size:clamp(32px,4.4vw,56px);line-height:1.05;margin-bottom:22px}
+#lineup .fig{height:min(62vh,520px)}
+#list a{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:2px 18px;align-items:center;min-height:74px;padding:10px 18px;margin-inline:-18px;text-decoration:none;border-radius:18px;transition:background .35s,color .35s,padding .5s cubic-bezier(.2,1.4,.4,1)}
+#list b{font:400 25px/1.1 var(--disp)}
+#list span{font-weight:500;line-height:1.4}
+#list a.on{background:var(--c);padding-block:20px}
+#list a.on.w{color:#fff}
+@media(max-width:820px){#lineup .in{grid-template-columns:minmax(0,1fr)}#lineup .fig{height:300px;order:-1}#lineup h2{margin-bottom:12px}}
+@media(max-width:480px){#list a{grid-template-columns:minmax(0,1fr)}#list b{font-size:22px}}
+.mq{position:relative;z-index:2;display:flex;width:max-content;height:110px;align-items:center;font:400 54px/1 var(--disp);white-space:nowrap;will-change:transform}
+.mq span{padding-right:.7em}
+</style>
+<section id="lineup" data-k="lineup">
+  <div class="in">
+    <div><h2>다섯 명의 선린인</h2><div id="list"></div></div>
+    <div class="fig"></div>
+  </div>
+  <div class="mq" id="mq" aria-hidden="true"></div>
+</section>
+
+<style>
+.talk .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 64px;align-items:center;min-height:100vh;min-height:100svh}
+.talk .fig{height:min(74vh,660px)}
+.talk:nth-of-type(even) .fig{order:-1}
+.talk h2{font-size:clamp(31px,3.9vw,54px);line-height:1.14}
+.talk h2 small{display:block;font-size:.55em;margin-top:.5em}
+.talk h3{font-size:28px;font-weight:600;line-height:1.2;margin:32px 0 12px}
+.talk ul{position:relative}
+.talk li{position:relative;padding:5px 0 5px 28px;line-height:1.5}
+.talk li::before{content:"";position:absolute;left:3px;top:13px;width:10px;height:10px;border-radius:50%;background:var(--ink);animation:node 4s var(--d) infinite}
+.talk li:not(:last-child)::after{content:"";position:absolute;left:7px;top:18px;height:100%;width:2px;background:var(--ink);opacity:.35}
+@keyframes node{0%,14%,100%{transform:none;background:var(--ink)}5%{transform:scale(1.9);background:var(--acc)}}
+@media(min-width:900px) and (min-height:700px){.talk{height:150vh}.talk .in{position:sticky;top:0}}
+@media(max-width:820px){.talk .in{grid-template-columns:minmax(0,1fr);padding-bottom:64px;align-content:center}.talk .fig,.talk:nth-of-type(even) .fig{order:-1;height:min(46vh,400px)}.talk h3{margin-top:24px}}
+#yoon{--bg:#ff5a36;--ink:#1c0533;--acc:#fff}
+#jang{--bg:#c7b5ff;--ink:#1c0a52;--acc:#e0196a}
+#cho{--bg:#20dcc0;--ink:#06214a;--acc:#fff}
+#park{--bg:#150a3d;--ink:#fff;--acc:#ffc24b}
+#lee{--bg:#ffa6dc;--ink:#2a0746;--acc:#2a1bff}
+</style>
+<section class="talk" id="yoon" data-k="arm"><div class="in">
+  <div><h2 data-t>화면 속 AI는 똑똑한데, 왜 아직도 로봇은 멍청할까</h2><h3>윤상호</h3>
+  <ul><li>선린인터넷고등학교 17년도 졸업</li><li>중앙대학교 기계공학부 학사</li><li>포항공과대학교 컴퓨터공학과 연구원</li><li>포항공과대학교 인공지능대학원 석박통합과정</li><li>연구분야: 로보틱스</li></ul></div>
+  <div class="fig"></div></div></section>
+
+<section class="talk" id="jang" data-k="wave"><div class="in">
+  <div><h2 data-t>AI 입문부터 첫 학회 발표까지의 기록</h2><h3>장민호</h3>
+  <ul><li>선린인터넷고등학교 18년도 졸업</li><li>중앙대학교 소프웨어학과 학사</li><li>중앙대학교 AI대학원 석사과정</li><li>세계 최고 권위 AI 학회 AAAI 1저자 등재</li><li>세계 최고 권위 자연어처리 학회 EMNLP 2026 공동 1저자 등재</li><li>연구분야: 음성 AI</li></ul></div>
+  <div class="fig"></div></div></section>
+
+<section class="talk" id="cho" data-k="bubble"><div class="in">
+  <div><h2 data-t>챗지피티, 클로드 “게&nbsp;섯거라” 국산 LLM의 유쾌한 반란 (LLM 개발기)</h2><h3>조기훈</h3>
+  <ul><li>선린인터넷고등학교 18년도 졸업</li><li>한양대학교 생체공학 학사</li><li>서울대학교 공과대학 석사 졸업</li><li>모티프테크놀로지스 Technical Staff: 300B+급 LLM 리서치 및 개발</li><li>세계 최고 권위 자연어처리 학회 EMNLP 1저자 논문 등재</li></ul></div>
+  <div class="fig"></div></div></section>
+
+<section class="talk" id="park" data-k="runway"><div class="in">
+  <div><h2 data-t>런웨이가 얼마 남지 않았다고 느끼는 후배 개발자들에게</h2><h3>박건후</h3>
+  <ul><li>선린인터넷고등학교 17년도 졸업</li><li>국민대학교 소프트웨어학부 학사</li><li>카카오페이 파트너플랫폼 5년차 서버 개발자</li><li>카카오테크 캠퍼스·테크포임팩트(카카오임팩트) 기술 멘토</li><li>1인 프로덕트 개발기 연재, 릴스 누적 10만 뷰</li></ul></div>
+  <div class="fig"></div></div></section>
+
+<section class="talk" id="lee" data-k="quantum"><div class="in">
+  <div><h2 data-t>양자와 통신 그리고 우리들의 얽힘관계</h2><h3>이성준</h3>
+  <ul><li>선린인터넷고등학교 17년도 졸업</li><li>숭실대학교 전기공학부 학사</li><li>고려대학교 전기전자공학 석·박사통합과정</li><li>선린인터넷고등학교 인공지능 소수전공 강사</li><li>주요 연구 분야: 5G/6G, 인공지능, 강화학습, 월드 모델, 지능형 로봇</li></ul></div>
+  <div class="fig"></div></div></section>
+
+<style>
+#come{--bg:#2a1bff;--ink:#fff;--acc:#ff8ad8}
+#come .in{min-height:100vh;min-height:100svh;display:grid;grid-template-rows:minmax(220px,1fr) auto auto;gap:28px}
+#come .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 56px;align-items:end}
+#come h2{font-size:clamp(32px,4.8vw,62px);line-height:1.1}
+#come p{font-size:18px}
+footer{display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;align-items:center;padding-top:18px;border-top:2px solid #fff;font-weight:600;font-size:15px}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:820px){#come .row{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="come" data-k="dday">
+  <div class="in">
+    <div class="fig"></div>
+    <div class="row">
+      <h2 data-t>12월 29일, 선린 체육관에서 만나요</h2>
+      <div><p id="left">2026년 12월 29일 화요일</p>
+        <div class="acts"><a class="btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=2026%20%EC%84%A0%EB%A6%B0AI%EC%BB%A8%ED%8D%BC%EB%9F%B0%EC%8A%A4&amp;dates=20261229/20261230&amp;location=%EC%84%A0%EB%A6%B0%20%EC%B2%B4%EC%9C%A1%EA%B4%80" target="_blank" rel="noopener">구글 캘린더에 추가</a><a class="btn b" href="https://map.naver.com/p/search/%EC%84%A0%EB%A6%B0%EC%9D%B8%ED%84%B0%EB%84%B7%EA%B3%A0%EB%93%B1%ED%95%99%EA%B5%90" target="_blank" rel="noopener">네이버 지도에서 학교 찾기</a></div></div>
+    </div>
+    <footer><span>2026 선린AI컨퍼런스</span><a href="#top">맨 위로</a></footer>
+  </div>
+</section>
+</main>
+
+<script>
+{
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)],R=Math.random,PI=Math.PI;
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const secs=$$('section').map(el=>{const c=getComputedStyle(el),v=n=>c.getPropertyValue(n).trim();return{el,k:el.dataset.k,fig:$('.fig',el),bg:v('--bg'),ink:v('--ink'),acc:v('--acc')}});
+const talks=secs.slice(2,7);
+
+/* honour the device's reduced-motion setting */
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* D-day, in Korean time */
+const days=Date.UTC(2026,11,29)/864e5-Math.floor((Date.now()+324e5)/864e5);
+const dtext=days>0?'D-'+days:days===0?'D-DAY':'12.29';
+$('#left').textContent='2026년 12월 29일 화요일'+(days>0?`, ${days}일 남았습니다.`:days===0?', 바로 오늘입니다.':'에 열렸습니다.');
+
+/* lineup rows and marquee */
+$('#list').innerHTML=talks.map(s=>`<a href="#${s.el.id}" class="${s.k==='runway'?'w':''}" style="--c:${s.bg}"><b>${$('h3',s.el).textContent}</b><span>${$('h2',s.el).textContent}</span></a>`).join('');
+const rows=$$('#list a');let act=0,held=false,nextAct=3.4;
+const setAct=i=>{act=i;rows.forEach((r,j)=>r.classList.toggle('on',j===i))};setAct(0);
+rows.forEach((r,i)=>{r.onpointerenter=r.onfocus=()=>{held=true;setAct(i)};r.onpointerleave=r.onblur=()=>{held=false;nextAct=clock+3.4}});
+const mq=$('#mq'),unit=['로봇','음성 AI','LLM','커리어','양자통신'].map(x=>`<span>${x}</span>`).join('');
+mq.innerHTML=unit.repeat(6);let mqx=0;
+
+/* headline letters: scattered below, locked in as they rise */
+const heads=$$('[data-t]').map(h=>{const t=h.textContent;h.setAttribute('aria-label',t);
+  h.innerHTML=t.split(' ').map(w=>`<span class="wd" aria-hidden="true">${[...w].map(c=>`<span class="ch">${c}</span>`).join('')}</span>`).join(' ');
+  return{h,q:-1,c:$$('.ch',h).map(e=>({e,x:(R()-.5)*160,y:60+R()*260,r:(R()-.5)*130}))}});
+$$('.talk ul').forEach(u=>[...u.children].forEach((l,i)=>l.style.setProperty('--d',i*.5+'s')));
+
+/* ---------- swarm ---------- */
+const cv=$('#swarm'),gl=cv.getContext('webgl',{antialias:false,alpha:true,premultipliedAlpha:true});
+const small=Math.min(innerWidth,innerHeight)<560,N=small?9000:17000;
+const shapes={};
+const add=(k,id,hw,hh,f)=>{const a=new Float32Array(N*4);for(let i=0;i<N;i++)a.set(f(i/N,i),i*4);
+  const s=shapes[k]||{};Object.assign(s,{id,hw,hh});if(gl){s.buf=s.buf||gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,s.buf);gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW)}shapes[k]=s};
+/* sample points from a drawing; red channel = part number */
+const sample=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d',{willReadFrequently:true});draw(g,p=>g.fillStyle=g.strokeStyle=`rgb(${p*30},0,0)`);
+  const d=g.getImageData(0,0,w,h).data,o=[];for(let y=0;y<h;y+=2)for(let x=0;x<w;x+=2){const i=(y*w+x)*4;if(d[i+3]>250)o.push([x,y,Math.round(d[i]/30)])}return o};
+const F='"Orbit","Pretendard Variable","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+const word=(k,t)=>{const px=sample(1000,420,(g,p)=>{p(0);g.textBaseline='middle';g.textAlign='center';g.font='300px '+F;const w=g.measureText(t).width;g.font=Math.min(360,300*940/w)+'px '+F;g.fillText(t,500,215);g.lineJoin='round';g.lineWidth=parseFloat(g.font)*.05;g.strokeText(t,500,215)});
+  let x0=1e4,x1=0,y0=1e4,y1=0;for(const[x,y]of px){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
+  const s=(x1-x0)/2,cx=(x0+x1)/2,cy=(y0+y1)/2;
+  add(k,0,1.02,(y1-y0)/2/s*1.06,()=>{const q=px[R()*px.length|0];return[(q[0]+R()*2-cx)/s,-(q[1]+R()*2-cy)/s,(R()-.5)*.09,R()<.1?1:0]})};
+const ball=()=>{const z=R()*2-1,a=R()*2*PI,r=Math.sqrt(1-z*z);return[r*Math.cos(a),r*Math.sin(a),z]};
+const rod=(L,rad,jr)=>{if(R()<.34){const b=ball();return[b[0]*jr,b[1]*jr,b[2]*jr]}const a=R()*2*PI;return[R()*L,Math.cos(a)*rad,Math.sin(a)*rad]};
+const boxp=(w,h,d)=>{const p=[(R()*2-1)*w,(R()*2-1)*h,(R()*2-1)*d],e=[w,h,d],i=R()*3|0,j=R()<.6?(i+1)%3:-1;p[i]=e[i]*(R()<.5?-1:1);if(j>=0)p[j]=e[j]*(R()<.5?-1:1);return p};
+const build=()=>{
+  add('cloud',0,1,1,()=>{const b=ball(),r=1.5+R()*1.4;return[b[0]*r,b[1]*r,b[2]*.6,R()<.1?1:0]});
+  add('arm',1,1.02,.98,u=>{let p;
+    if(u<.1){return[(R()*2-1),-.86,Math.round((R()*2-1)*5)/7,0]}
+    if(u<.2){p=boxp(.2,.16,.2);return[p[0]-.6,p[1]-.69,p[2],1]}
+    if(u<.5){p=rod(.75,.085,.15);return[...p,2]}
+    if(u<.75){p=rod(.7,.062,.12);return[...p,3]}
+    if(u<.79){p=boxp(.15,.035,.08);return[p[0],p[1]-.05,p[2],4]}
+    if(u<.88){const s=R()<.5?-1:1;p=boxp(.028,.11,.07);return[p[0],p[1]-.17,p[2],s<0?5:6]}
+    p=boxp(.13,.13,.13);return[...p,7]});
+  add('wave',2,1.22,.72,()=>[R()*2-1,0,Math.round((R()*2-1)*9)/9,0]);
+  add('runway',4,1.05,.92,(()=>{const pl=sample(600,400,(g,p)=>{p(0);const el=(x,y,r)=>{g.beginPath();g.arc(x,y,r,0,7);g.fill()};const po=(...a)=>{g.beginPath();a.forEach(q=>g.lineTo(...q));g.fill()};
+      el(300,240,46);po([300,252],[20,196],[14,206],[290,282]);po([300,252],[580,196],[586,206],[310,282]);po([291,200],[297,60],[303,60],[309,200]);po([300,196],[190,168],[190,176],[300,212]);po([300,196],[410,168],[410,176],[300,212]);el(180,262,23);el(420,262,23)});
+    return u=>{if(u<.3){const s=R()<.5?-1:1,b=ball(),e=.035*Math.cbrt(R());return[s+b[0]*e,b[1]*e,((R()*22|0)+b[2]*.05)/22,0]}
+      if(u<.5)return[(R()-.5)*.12,0,((R()*11|0)+R()*.5)/11,1];
+      if(u<.56)return[(R()*2-1)*1.05,.12+(R()-.5)*.006,0,3];
+      if(u<.64)return[(R()*2-1)*1.05,.16+R()*.75,0,3];
+      const q=pl[R()*pl.length|0];return[(q[0]+R()*2-300)/300,-(q[1]+R()*2-230)/300,(R()-.5)*.1,2]}})());
+  add('quantum',5,1,.62,u=>{if(u<.33)return[...ball(),0];if(u<.66)return[...ball(),1];return[R(),(R()*7|0)/7*2*PI,(R()-.5)*.03,2]});
+};
+const buildText=()=>{
+  word('t0','선린');word('t1','AI');word('t2','12.29');word('dday',dtext);
+  const px=sample(1000,620,(g,p)=>{p(0);g.lineWidth=26;g.lineJoin='round';g.beginPath();g.moveTo(90,20);g.lineTo(910,20);g.quadraticCurveTo(980,20,980,90);g.lineTo(980,390);g.quadraticCurveTo(980,460,910,460);g.lineTo(420,460);g.lineTo(230,600);g.lineTo(260,460);g.lineTo(90,460);g.quadraticCurveTo(20,460,20,390);g.lineTo(20,90);g.quadraticCurveTo(20,20,90,20);g.stroke();
+    g.textBaseline='middle';g.textAlign='center';g.font='205px '+F;['게','섯','거','라'].forEach((c,i)=>{p(i+1);g.lineWidth=11;g.fillText(c,[160,420,630,840][i],248);g.strokeText(c,[160,420,630,840][i],248)})});
+  add('bubble',3,1,.64,()=>{const q=px[R()*px.length|0];return[(q[0]+R()*2-500)/490,-(q[1]+R()*2-310)/490,q[2]?.06+(R()-.5)*.012:(R()-.5)*.14,q[2]]});
+};
+
+const VS=`precision highp float;
+attribute vec4 a,b,r;uniform float t,m,ia,ib,ps,rt;uniform vec3 pa,pb;uniform vec2 res,mouse,rip,tilt;varying float vc;varying float vs;
+float ac;float sz;
+mat2 rot(float x){float c=cos(x),s=sin(x);return mat2(c,s,-s,c);}
+vec3 an(float id,vec4 p){vec3 q=p.xyz;ac=0.;sz=1.;
+ if(id<.5){ac=p.w;q.z+=sin(q.x*4.+t*1.6)*.06;q.y+=sin(q.x*3.-t*1.3)*.018;}
+ else if(id<1.5){float c=fract(t/5.2);
+  float dn=smoothstep(.05,.28,c)-smoothstep(.58,.82,c);
+  float gr=smoothstep(.42,.48,c)-smoothstep(.86,.96,c);
+  float dg=smoothstep(.29,.4,c)-smoothstep(.78,.95,c);
+  vec2 S=vec2(-.6,-.45),T=mix(vec2(.1+sin(t)*.04,.42),vec2(.38,-.42),dn);
+  T.x+=sin(t*22.)*.02*smoothstep(.5,.54,c)*(1.-smoothstep(.6,.64,c));
+  vec2 d=T-S;float D=min(length(d),1.44);float a1=atan(d.y,d.x)+acos(clamp((.5625+D*D-.49)/(1.5*D),-1.,1.));
+  vec2 E=S+.75*vec2(cos(a1),sin(a1));vec2 f=T-E;
+  if(p.w<.5){sz=.6;}
+  else if(p.w<1.5){}
+  else if(p.w<2.5){q.xy=S+rot(a1)*q.xy;}
+  else if(p.w<3.5){q.xy=E+rot(atan(f.y,f.x))*q.xy;}
+  else if(p.w<4.5){q.xy+=T;}
+  else if(p.w<6.5){q.x+=(p.w<5.5?-1.:1.)*mix(.17,.04,gr);q.xy+=T;}
+  else{q.xy=rot(-dg*1.5708)*q.xy;q.xy+=vec2(.38+dg*.42,-.73+sin(3.1416*dg)*.3);ac=1.;sz=1.15;}
+  q.xz=rot(.28)*q.xz;}
+ else if(id<2.5){float x=q.x,z=q.z;float e=exp(-x*x*2.6)*(.55+.45*sin(t*1.3+z*2.2+x*2.));
+  float y=e*(sin(x*9.-t*3.+z*1.7)*.42+sin(x*21.+t*4.5-z*3.)*.2);ac=smoothstep(.12,.34,abs(y));sz=.9+ac*.7;
+  q=vec3(x,y+z*.34,-z*.8);}
+ else if(id<3.5){if(p.w>.5){q.y+=max(0.,sin(t*3.4-p.w*.8))*.1;q.x+=sin(t*3.4-p.w*.8)*.012;ac=1.;}
+  q.xy=rot(sin(t*1.1)*.03)*q.xy;}
+ else if(id<4.5){
+  if(p.w<1.5){float z=fract(q.z-t*(p.w<.5?.0909:.0909));float d=mix(1.,13.,z*z*.6+z*.4);
+   q=vec3(q.x*.98/d,.12+(q.y-1.)/d,0.);sz=clamp(2.2/d,.45,1.8);ac=p.w<.5?1.:0.;}
+  else if(p.w<2.5){float c=fract(t/7.);float e=smoothstep(0.,1.,c);float k=mix(.74,.16,e);float v=smoothstep(0.,.1,c)-smoothstep(.9,1.,c);
+   q.xy=rot(sin(t*1.4)*.07)*q.xy*k+vec2(sin(t*.8)*.06,mix(-.4,.74,e*e));q.xy+=(r.yz-.5)*(1.-v)*1.2;sz=.9;}
+  else{sz=.5+.5*sin(t*2.+r.x*40.);}}
+ else{float pu=1.+.07*sin(t*3.);
+  if(p.w<1.5){float s=p.w<.5?1.:-1.;q.xz=rot(t*.9*s)*q.xz;q.xy=rot(.4*s)*q.xy;q*=.36*pu;q.x-=.6*s;ac=p.w<.5?0.:1.;}
+  else{float u=q.x;float an=q.y+u*7.*sin(t*.35)+t*1.4;float R=.34*sin(3.1416*u)*(1.+.25*sin(t*3.+u*6.))+q.z;
+   q=vec3(mix(-.6,.6,u),cos(an)*R,sin(an)*R);ac=step(.5,fract(u+t*.25*1.));sz=.8;}}
+ return q;}
+vec2 pr(vec3 q,vec3 p,float id){if(id<3.5||id>4.5){q.xz=rot(tilt.x*(id>2.5&&id<3.5?.5:1.))*q.xz;q.yz=rot(tilt.y)*q.yz;}float w=1./(1.-q.z*.28);sz*=w;return p.xy+vec2(q.x,-q.y)*p.z*w;}
+void main(){
+ float k=smoothstep(r.x*.4,r.x*.4+.6,m);
+ vec2 A=pr(an(ia,a),pa,ia);float ca=ac,za=sz;
+ vec2 B=pr(an(ib,b),pb,ib);
+ float h=sin(3.1416*k);
+ vec2 P=mix(A,B,k);float sc=mix(pa.z,pb.z,k);
+ float g=r.y*6.283+k*5.;P+=vec2(cos(g),sin(g))*h*sc*(.12+.6*r.z*r.z);
+ vec2 d=P-mouse;float l=dot(d,d);P+=d/(sqrt(l)+1.)*exp(-l/9000.)*46.;
+ d=P-rip;l=length(d);P+=d/(l+1.)*exp(-pow((l-rt*900.)/70.,2.))*60.*max(0.,1.-rt);
+ vc=mix(ca,ac,k);vs=1.;
+ gl_Position=vec4(P.x/res.x*2.-1.,1.-P.y/res.y*2.,0.,1.);
+ gl_PointSize=ps*mix(za,sz,k)*(.7+.7*r.w);}`;
+const FS=`precision mediump float;varying float vc;uniform vec3 i0,c0,i1,c1;uniform float edge;
+void main(){float d=length(gl_PointCoord-.5);float o=smoothstep(.5,.34,d);if(o<.02)discard;
+ vec3 c=gl_FragCoord.y>edge?mix(i0,c0,vc):mix(i1,c1,vc);gl_FragColor=vec4(c*o,o);}`;
+
+let U={},L={},ok=false;
+if(gl){const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o};
+  const P=gl.createProgram();gl.attachShader(P,sh(gl.VERTEX_SHADER,VS));gl.attachShader(P,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(P);ok=gl.getProgramParameter(P,gl.LINK_STATUS);
+  if(ok){gl.useProgram(P);for(const n of['t','m','ia','ib','ps','rt','pa','pb','res','mouse','rip','tilt','i0','c0','i1','c1','edge'])U[n]=gl.getUniformLocation(P,n);
+    for(const n of['a','b','r']){L[n]=gl.getAttribLocation(P,n);gl.enableVertexAttribArray(L[n])}
+    const rb=gl.createBuffer(),ra=new Float32Array(N*4).map(R);gl.bindBuffer(gl.ARRAY_BUFFER,rb);gl.bufferData(gl.ARRAY_BUFFER,ra,gl.STATIC_DRAW);gl.vertexAttribPointer(L.r,4,gl.FLOAT,false,0,0);
+    gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);build()}}
+const rgb=h=>{h=h.slice(1);if(h.length<6)h=[...h].map(c=>c+c).join('');return[0,2,4].map(i=>parseInt(h.substr(i,2),16)/255)};
+for(const s of secs){s.i=rgb(s.ink);s.c=rgb(s.acc)}
+
+let W=0,H=0,dpr=1;
+const size=()=>{W=cv.clientWidth;H=cv.clientHeight;dpr=Math.min(devicePixelRatio||1,2);cv.width=W*dpr;cv.height=H*dpr;if(gl)gl.viewport(0,0,cv.width,cv.height)};
+addEventListener('resize',size);size();
+const mouse={x:-9e3,y:-9e3},til={x:0,y:0,tx:0,ty:0},rip={x:0,y:0,t:1};
+addEventListener('pointermove',e=>{mouse.x=e.clientX;mouse.y=e.clientY;til.tx=(e.clientX/W-.5)*.7;til.ty=(e.clientY/H-.5)*.4});
+const gone=()=>{mouse.x=mouse.y=-9e3;til.tx=til.ty=0};
+document.addEventListener('pointerleave',gone);addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')gone()});addEventListener('pointercancel',gone);
+addEventListener('pointerdown',e=>{rip.x=e.clientX;rip.y=e.clientY;rip.t=0});
+
+const place=o=>{const f=o.s.fig.getBoundingClientRect(),q=shapes[o.k];return[f.left+f.width/2,f.top+f.height/2,Math.min(f.width/2/q.hw,f.height/2/q.hh)]};
+const same=(x,y)=>x.k===y.k&&x.s===y.s;
+let clock=0,last=0,from={k:'cloud',s:secs[0]},to=from,m=1,ready=false,heroAt=0,hero=0,lastY=scrollY;
+const frame=now=>{requestAnimationFrame(frame);
+  const dt=Math.min(.05,(now-last)/1e3||0);last=now;if(!still)clock+=dt;
+  const R0=secs.map(s=>s.el.getBoundingClientRect());
+  let c=0,top=0;R0.forEach((r,i)=>{if(r.top<H*.55)c=i;if(r.top<=0)top=i;});
+  const navI=R0.findIndex(r=>r.bottom>34);document.documentElement.style.setProperty('--nav',secs[Math.max(0,navI)].ink);document.documentElement.style.setProperty('--navbg',secs[Math.max(0,navI)].bg+'f5');
+  const max=document.documentElement.scrollHeight-H;$('#bar').style.transform=`scaleX(${max>0?clamp(scrollY/max):0})`;
+  /* marquee */
+  const v=scrollY-lastY;lastY=scrollY;if(!still){mqx+=dt*70+Math.abs(v)*.5;const u=mq.scrollWidth/6;mqx%=u||1;mq.style.transform=`translateX(${-mqx}px) skewX(${clamp(v*.4,-18,18)}deg)`}
+  /* headlines */
+  for(const o of heads){const r=o.h.getBoundingClientRect();let q=still?0:clamp((r.top-H*.6)/(H*.5));q*=q;if(Math.abs(q-o.q)<.0005||r.top>H*1.6)continue;o.q=q;for(const g of o.c)g.e.style.transform=q?`translate(${g.x*q}px,${g.y*q}px) rotate(${g.r*q}deg)`:''}
+  if(!ok)return;
+  /* which figure */
+  const s=secs[c];let k=s.k;
+  if(k==='top'){if(clock-heroAt>3.8){heroAt=clock;hero=(hero+1)%3}k=ready?'t'+hero:'cloud'}
+  else if(k==='lineup'){if(!held&&!still&&clock>nextAct){nextAct=clock+3.4;setAct((act+1)%5)}k=talks[act].k}
+  if(!shapes[k])k='cloud';
+  const want={k,s};
+  if(!same(want,to)){if(m>=1){from=to;to=want;m=0}else if(same(want,from)){[from,to]=[to,from];m=1-m}}
+  m=still?1:Math.min(1,m+dt/(same(want,to)?1.35:.6));
+  /* colour flips at the section edge on screen */
+  let e=-1,i0=R0.findIndex(r=>r.bottom>0);i0=Math.max(0,i0);const i1=Math.min(i0+1,secs.length-1);if(R0[i0].bottom<H)e=(H-R0[i0].bottom)*dpr;
+  til.x+=(til.tx+Math.sin(clock*.5)*.16-til.x)*.06;til.y+=(til.ty-til.y)*.06;if(still)til.x=til.y=0;
+  rip.t=Math.min(1,rip.t+dt*1.1);
+  const A=shapes[from.k],B=shapes[to.k];
+  gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.bindBuffer(gl.ARRAY_BUFFER,A.buf);gl.vertexAttribPointer(L.a,4,gl.FLOAT,false,0,0);
+  gl.bindBuffer(gl.ARRAY_BUFFER,B.buf);gl.vertexAttribPointer(L.b,4,gl.FLOAT,false,0,0);
+  const pb=place(to);
+  gl.uniform1f(U.t,still?1.6:clock);gl.uniform1f(U.m,m);gl.uniform1f(U.ia,A.id);gl.uniform1f(U.ib,B.id);
+  gl.uniform1f(U.ps,dpr*clamp(pb[2]/(small?62:120),2.1,4));gl.uniform1f(U.rt,still?1:rip.t);
+  gl.uniform3fv(U.pa,place(from));gl.uniform3fv(U.pb,pb);gl.uniform2f(U.res,W,H);
+  gl.uniform2f(U.mouse,still?-9e3:mouse.x,mouse.y);gl.uniform2f(U.rip,rip.x,rip.y);gl.uniform2f(U.tilt,til.x,til.y);
+  gl.uniform3fv(U.i0,secs[i0].i);gl.uniform3fv(U.c0,secs[i0].c);gl.uniform3fv(U.i1,secs[i1].i);gl.uniform3fv(U.c1,secs[i1].c);gl.uniform1f(U.edge,e);
+  gl.drawArrays(gl.POINTS,0,N)};
+requestAnimationFrame(frame);
+if(ok)Promise.race([document.fonts?document.fonts.load('40px "Orbit"','선린AI게섯거라D-Y.0123456789'):0,new Promise(r=>setTimeout(r,3000))]).catch(()=>{}).then(()=>{buildText();ready=true;heroAt=clock});
+}
+</script>
+</body>
+</html>

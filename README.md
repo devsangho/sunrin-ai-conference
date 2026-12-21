@@ -2,7 +2,7 @@
 
 2026년 12월 29일 선린 체육관에서 열리는 선린AI컨퍼런스 홈페이지입니다.
 
-https://devsangho.github.io/sunrin-ai-conference/
+https://ai.sunrin.io/
 
 ## 구조
 
